@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: lets adb-driven test scripts inspect and seed app state. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".debug.DebugReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.phonedoctor.debug.DUMP" />
+                <action android:name="com.example.phonedoctor.debug.ADD_PROFILE" />
+                <action android:name="com.example.phonedoctor.debug.RESET_CALIBRATION" />
+                <action android:name="com.example.phonedoctor.debug.CLEAR_DATA" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

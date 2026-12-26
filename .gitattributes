@@ -1,0 +1,7 @@
+# Keep Unix line endings for scripts that run on macOS/Linux.
+*.sh      text eol=lf
+*.py      text eol=lf
+gradlew   text eol=lf
+*.bat     text eol=crlf
+*.png     binary
+*.jar     binary
