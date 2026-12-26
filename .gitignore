@@ -1,0 +1,23 @@
+# Gradle / build
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Local machine config
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Release signing (never commit)
+keystore.properties
+*.jks
+*.keystore
+
+# Test kit outputs (screenshots, logs) written on the test machine
+testing/out/
