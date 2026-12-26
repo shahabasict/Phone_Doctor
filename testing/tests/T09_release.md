@@ -21,6 +21,9 @@ If the release app crashes at start but debug did not, R8 shrinking removed some
 2. Allowed fix: in `app/build.gradle.kts`, under `release {`, set `isMinifyEnabled = false` and `isShrinkResources = false`.
 3. Re-run this script. Record the change.
 
+The uninstall also removed the battery setting. **Do `00_SETUP.md` section E again now**, before the
+manual run below and before T10. Record its verify output in the result.
+
 Then do a quick manual run on the release build: plug in a charger for 2 minutes, unplug, and check the
 session appears in the Charging tab.
 

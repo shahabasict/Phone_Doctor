@@ -22,4 +22,7 @@ Sanity check of `dump_battery` while on the USB cable: `level` 0–100, `mv` abo
 
 If the instrumented tests fail because the screen is locked: unlock, turn on Stay awake, re-run.
 
+**Then do `00_SETUP.md` section E** (Unrestricted battery, not in Sleeping apps) before going on to T03.
+Record its verify output in the result.
+
 Write `testing/results/T02_result.md`.

@@ -6,6 +6,9 @@ Run it on the **release** build from T09, ideally overnight.
 Design being tested: on battery the app has no timers or alarms. It only writes one row when the
 screen turns on/off or a charger is plugged in. Heavy sampling only happens while charging.
 
+Before starting, check `00_SETUP.md` section E was redone after T09:
+`adb shell dumpsys deviceidle whitelist | grep phonedoctor` must print a line.
+
 ### Start (phone connected)
 ```bash
 ./testing/scripts/t10_budget.sh start

@@ -54,4 +54,28 @@ adb shell settings put global animator_duration_scale 0
 ```
 Restore them to `1` at the very end.
 
+## E. Keep Samsung from putting the app to sleep (do this right after T02, and again after T09)
+Samsung can put apps to sleep even when they run a foreground service. A sleeping app misses
+plug-in events, and sessions then show "≈" (approximate). This setting does **not** make the app use
+more battery: on battery it does nothing. It only lets the app wake up when a charger is plugged in.
+
+The app must be installed first, so do this **after T02**. T09 uninstalls the app, so do it **again after T09** (before T10).
+
+1. Mac: allow the app to skip battery optimization (the same as "Unrestricted"):
+   ```bash
+   adb shell cmd deviceidle whitelist +com.example.phonedoctor
+   ```
+2. Ask the user to check on the phone:
+   - Settings › Apps › Phone Doctor › Battery → **Unrestricted** is selected (set it if not).
+   - Settings › Battery › Background usage limits › **Sleeping apps** and **Deep sleeping apps**:
+     Phone Doctor must NOT be listed. If it is, remove it.
+   - Optional: in Background usage limits, add Phone Doctor to **Never sleeping apps**.
+3. Verify on the Mac. The output must contain `com.example.phonedoctor`:
+   ```bash
+   adb shell dumpsys deviceidle whitelist | grep phonedoctor
+   ```
+   In the app, Settings shows **"Battery usage: Unrestricted"**.
+
+Record the result of step 3 in the T02 result (and again in the T09 result).
+
 Write `testing/results/T00_result.md`: tool versions, phone model + Android version (from `adb shell getprop ro.build.version.release`), any problems.
